@@ -6,8 +6,9 @@
 <meta name="theme-color" content="#4F46E5"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>MyFin</title>
 <style>
-:root{--bg:#F4F5FB;--card:#fff;--tx:#1B1E3A;--mut:#6B7094;--pri:#4F46E5;--pri2:#EEF0FF;--ok:#16A34A;--warn:#F59E0B;--bad:#DC2626;--line:#E4E6F2;--sh:0 4px 16px rgba(30,30,80,.07)}
-[data-theme=dark]{--bg:#0F1020;--card:#1A1B30;--tx:#EEF0FF;--mut:#9A9EC4;--pri:#7C75FF;--pri2:#26274A;--line:#2C2E52;--sh:none}
+:root{--bg:#F4F5FB;--card:#fff;--tx:#1B1E3A;--mut:#6B7094;--pri:#4F46E5;--prif:#4F46E5;--pri2:#EEF0FF;--ok:#16A34A;--warn:#F59E0B;--bad:#DC2626;--line:#E4E6F2;--sh:0 4px 16px rgba(30,30,80,.07)}
+/* Modo oscuro: --pri es el morado para textos y líneas (claro, contraste ≥ 7:1 sobre las tarjetas); --prif es el relleno de los botones (texto blanco encima, contraste ≥ 5:1) */
+[data-theme=dark]{--bg:#0F1020;--card:#1A1B30;--tx:#EEF0FF;--mut:#A3A7CC;--pri:#B4B0FF;--prif:#5B54E8;--pri2:#2A2B55;--line:#34366A;--sh:none}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
 #app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;padding:16px 16px 100px}
@@ -19,7 +20,7 @@ p{color:var(--mut);line-height:1.45}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .grid3 div{background:rgba(255,255,255,.15);border-radius:12px;padding:8px;text-align:center;font-size:12px}
 .grid3 b{display:block;font-size:15px}
-.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:var(--pri);color:#fff;cursor:pointer;margin:8px 0}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:var(--prif);color:#fff;cursor:pointer;margin:8px 0}
 .btn.sec{background:var(--pri2);color:var(--pri)}.btn.ghost{background:none;color:var(--mut);font-weight:600}
 .btn.danger{background:#FEE2E2;color:var(--bad)}.btn:disabled{opacity:.4}
 .btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:13px;margin:2px}
@@ -42,7 +43,7 @@ label{font-size:13px;color:var(--mut);font-weight:600}
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);display:flex;justify-content:space-around;align-items:center;padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:10}
 nav button{background:none;border:0;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;flex:1}
 nav button span{font-size:20px}nav button.on{color:var(--pri);font-weight:700}
-nav .plus{flex:0 0 58px;height:58px;border-radius:50%;background:var(--pri);color:#fff;font-size:30px;margin-top:-26px;box-shadow:0 6px 16px rgba(79,70,229,.45);justify-content:center}
+nav .plus{flex:0 0 58px;height:58px;border-radius:50%;background:var(--prif);color:#fff;font-size:30px;margin-top:-26px;box-shadow:0 6px 16px rgba(79,70,229,.45);justify-content:center}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chip{padding:8px 12px;border-radius:20px;background:var(--pri2);color:var(--pri);font-size:13px;font-weight:600;cursor:pointer;border:2px solid transparent}.chip.on{border-color:var(--pri)}
 .mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
 .mhead button{background:var(--card);border:0;border-radius:50%;width:36px;height:36px;font-size:18px;color:var(--tx);cursor:pointer;box-shadow:var(--sh)}
@@ -350,7 +351,7 @@ function vBudget(){
   return monthHead()+'<h2>Presupuesto</h2><div class="sum" id="distSum">'+distSummaryHTML()+'</div>'+
    '<div class="card"><div class="row" style="margin-bottom:6px"><button class="btn sec sm" onclick="A.modal(\'income\')">✏️ Ingreso</button><button class="btn sec sm" onclick="A.modal(\'saving\')">🐷 Ahorro</button><button class="btn sec sm" onclick="A.toggleMethod()">'+(d.method==='pct'?'→ Importes':'→ %')+'</button></div>'+
    '<div class="dr" style="border:0"><b>Categoría</b><b style="text-align:right">'+(d.method==='pct'?'%':'Importe')+'</b><b class="c">'+(d.method==='pct'?'Importe':'')+'</b></div>'+
-   distRowsHTML(c=>{const sp=spentCat(k,c.id),b=catBudget(k,c.id);return'<div class="tiny">gastado '+money(sp)+' · resta '+money(b-sp)+' <a href="#" onclick="A.modal(\'cat-rename\',\''+c.id+'\');return false">✏️</a> <a href="#" onclick="A.delCat(\''+c.id+'\');return false">🗑️</a></div>'})+
+   distRowsHTML(c=>{const sp=spentCat(k,c.id),b=catBudget(k,c.id);return'<div class="tiny" style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><span>gastado '+money(sp)+' · resta '+money(b-sp)+'</span><span style="white-space:nowrap"><button class="btn sec sm" style="padding:6px 10px" onclick="A.modal(\'cat-rename\',\''+c.id+'\')">✏️ Editar</button><button class="btn danger sm" style="padding:6px 10px" onclick="A.delCat(\''+c.id+'\')">🗑️ Eliminar</button></span></div>'})+
    '<div class="mini"><button class="btn sec sm" onclick="A.modal(\'cat-add\')">+ Añadir categoría</button><button class="btn sec sm" onclick="A.suggest()">✨ Sugerencia</button></div>'+
    (Object.keys(m.carry).length?'<p class="tiny">Ajuste por excesos del mes anterior: '+Object.keys(m.carry).map(i=>esc(catName(i))+' −'+money(m.carry[i])).join(', ')+'</p>':'')+(m.bonus&&Object.keys(m.bonus).length?'<p class="tiny">Extra del mes anterior: '+Object.keys(m.bonus).map(i=>esc(catName(i))+' +'+money(m.bonus[i])).join(', ')+'</p>':'')+'</div>'+
    '<button id="distBtn" class="btn" onclick="A.saveBudget()" '+(distValid(d,m.income,saveAmt(m))?'':'disabled')+'>Guardar cambios</button>'}
@@ -408,7 +409,7 @@ function vProfileOld(){
    '<div class="card"><h3 style="margin-bottom:8px">Configuración financiera ('+mLabel(S.view)+')</h3>'+(m?
      '<div class="row" style="padding:5px 0"><span>Ingreso mensual</span><b>'+money(m.income)+'</b></div><div class="row" style="padding:5px 0"><span>Ahorro objetivo</span><b>'+(m.saveMode==='none'?'—':m.saveMode==='pct'?m.saveValue+'% ('+money(saveAmt(m))+')':money(m.saveValue))+'</b></div><div class="row" style="padding:5px 0"><span>Método de reparto</span><b>'+(m.method==='pct'?'Porcentajes':'Manual')+'</b></div>'+
      '<button class="btn sec" onclick="A.modal(\'income\')">Editar ingreso</button><button class="btn sec" onclick="A.modal(\'saving\')">Editar ahorro</button><button class="btn sec" onclick="A.nav(\'budget\')">Editar categorías y reparto</button><button class="btn sec" onclick="A.reset()">Reiniciar presupuesto del mes</button><button class="btn sec" onclick="A.closeMonth(\''+S.view+'\')">Cerrar mes manualmente</button>':'<p>Este mes no está configurado.</p>')+'</div>'+
-   ''+planCard()+googleCard()+legalCard()+'<div class="card"><h3 style="margin-bottom:8px">App</h3><div class="row"><span>🌙 Modo oscuro</span><button class="btn sm '+(D.ui.dark?'':'sec')+'" onclick="A.dark()">'+(D.ui.dark?'Activado':'Desactivado')+'</button></div>'+
+   ''+planCard()+googleCard()+soonCard()+legalCard()+'<div class="card"><h3 style="margin-bottom:8px">App</h3><div class="row"><span>🌙 Modo oscuro</span><button class="btn sm '+(D.ui.dark?'':'sec')+'" onclick="A.dark()">'+(D.ui.dark?'Activado':'Desactivado')+'</button></div>'+
    '<div class="row"><span>🔔 Avisos al pasarte</span><button class="btn sm '+(D.ui.notif?'':'sec')+'" onclick="A.notif()">'+(D.ui.notif?'Activados':'Desactivados')+'</button></div>'+
    '<button class="btn sec" onclick="A.nav(\'report\')">📊 Informes y gráficos</button><button class="btn sec" onclick="A.impOpen()">🏦 Importar movimientos del banco</button><button class="btn sec" onclick="A.nav(\'goals\')">🎯 Objetivos de ahorro</button><button class="btn sec" onclick="A.exportData()">⬇️ Exportar mis datos (JSON)</button><label class="btn sec" style="text-align:center">⬆️ Importar copia (JSON)<input type="file" accept=".json,application/json" style="display:none" onchange="A.importData(this)"></label><button class="btn sec" onclick="alert(\'MyFin: reparte, gasta, visualiza y ajusta. Los datos se guardan solo en este dispositivo.\')">Ayuda</button><button class="btn danger" onclick="A.logout()">Cerrar sesión</button></div>'}
 function vModalBase(){
@@ -1204,6 +1205,9 @@ function paywallHTML(){
    '<button class="btn ghost" onclick="A.closeModal()">Ahora no</button></div></div>'
 }
 function lockedCard(f){return'<div class="card center"><div class="logo">🔒</div><h3>Función de MyFin Plus</h3><p>'+esc(FEATURES[f]||'')+'</p><button class="btn" onclick="S.paywall=\''+f+'\';S.modal={type:\'paywall\',f:{}};render()">Ver MyFin Plus</button></div>'}
+// «Próximamente»: funciones que Asier tiene pensadas. Sin fechas ni precios a propósito.
+const SOON=[['🏦','Conexión con tu banco','Los movimientos entrarán solos, sin importar extractos.'],['📈','Datos de mercado','Los precios de tus inversiones se actualizarán solos en la Cartera.'],['📱','App en Google Play','Podrás descargarla desde la tienda.'],['☁️','Exportar a Google','Copia de seguridad en tu Google Drive y exportar a Google Sheets.']];
+function soonCard(){return'<div class="card"><h3>🚀 Próximamente</h3><p class="tiny" style="margin:4px 0 8px">Lo que estamos preparando para MyFin:</p>'+SOON.map(function(s){return'<div class="row" style="align-items:flex-start;gap:10px;justify-content:flex-start"><span style="font-size:20px">'+s[0]+'</span><span><b>'+s[1]+'</b><br><span class="tiny">'+s[2]+'</span></span></div>'}).join('')+'<p class="tiny" style="margin:8px 0 0">¿Echas algo en falta? <a href="mailto:myfin.contacto@gmail.com?subject=Idea%20para%20MyFin">Cuéntamelo</a>.</p></div>'}
 function legalCard(){return'<div class="card"><h3>Información</h3><div class="chips"><a class="chip" href="privacidad.html" target="_blank" rel="noopener">Privacidad</a><a class="chip" href="terminos.html" target="_blank" rel="noopener">Condiciones de uso</a><a class="chip" href="borrar-cuenta.html" target="_blank" rel="noopener">Borrar mi cuenta</a><a class="chip" href="mailto:myfin.contacto@gmail.com">Contacto</a></div></div>'}
 function planCard(){
   return'';   // versión Play Store: no hay planes todavía
@@ -3319,6 +3323,77 @@ vAuth=function(){
   return h.slice(0,i)+'<div class="card"><h3>☁️ Con tu cuenta de Google</h3><p class="tiny" style="margin:2px 0 6px">Tus datos se guardan en tu cuenta y los tienes en el móvil y en el ordenador. Solo tú puedes verlos.</p><button class="btn" onclick="A.cloudGoogle()">Continuar con Google</button></div>'+
     '<p style="margin:14px 0 0"><b>O sin cuenta, solo en este dispositivo:</b></p>'+h.slice(i)
 };
+
+/* ============ AVISO PARA SER TESTER EN GOOGLE PLAY ============ */
+// Apagado mientras los dos enlaces estén vacíos. Para encenderlo, pega aquí:
+//  - TEST_GROUP_URL: el enlace del grupo de Google de testers (groups.google.com/g/…)
+//  - TEST_OPTIN_URL: el enlace de la prueba cerrada que da Play Console (play.google.com/apps/testing/…)
+const TEST_GROUP_URL='';
+const TEST_OPTIN_URL='';
+// Si la app ya se abrió desde Google Play, quien la usa ya la tiene de la tienda: no se le pide nada.
+const FROM_PLAY=(function(){try{return /^android-app:\/\//.test(document.referrer)||sessionStorage.getItem('mfPlay')==='1'}catch(e){return false}})();
+try{if(FROM_PLAY)sessionStorage.setItem('mfPlay','1')}catch(e){}
+function testerCard(){
+  if(!TEST_GROUP_URL||!TEST_OPTIN_URL||FROM_PLAY||!D)return'';
+  if(!/android/i.test(navigator.userAgent))return'';           // la prueba de Play solo sirve en Android
+  const t=D.ui.tester||{};if(t.done)return'';
+  if(t.later&&Date.now()<t.later)return'';
+  if((D.expenses||[]).length<3)return'';                        // solo a quien ya la usa
+  return'<div class="card" style="border:2px solid var(--pri)"><h3>🙌 ¿Me ayudas a llegar a Google Play?</h3>'+
+   '<p class="tiny" style="margin:4px 0 8px">Para publicar MyFin en Google Play, Google pide que la prueben al menos 12 personas durante 14 días. Te lleva un minuto y es gratis:</p>'+
+   '<a class="btn sec" href="'+esc(TEST_GROUP_URL)+'" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">1. Unirme al grupo de testers</a>'+
+   '<a class="btn" href="'+esc(TEST_OPTIN_URL)+'" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">2. Ser tester e instalarla desde Play</a>'+
+   '<p class="tiny" style="margin:4px 0 6px">Usa la misma cuenta de Google en los dos pasos. No salgas de la prueba en 14 días: si sales, la cuenta vuelve a empezar.</p>'+
+   '<div class="mini"><button class="btn sec sm" onclick="A.testerSet(\'done\')">Ya me he apuntado</button><button class="btn ghost sm" onclick="A.testerSet(\'later\')">Ahora no</button></div></div>'
+}
+A.testerSet=function(w){const t=D.ui.tester=D.ui.tester||{};if(w==='done'){t.done=true;toast('¡Gracias por ayudar! 🙌')}else t.later=Date.now()+14*864e5;save();render()};
+const _vHomeT=vHome;
+vHome=function(){const h=_vHomeT(),c=testerCard();if(!c)return h;const at=h.indexOf('<div class="card"><h3>Tu mes, de verdad</h3>');return at>=0?h.slice(0,at)+c+h.slice(at):h+c};
+
+/* ============ INSTALAR EN EL MÓVIL ============ */
+// Aviso en Inicio para añadir MyFin a la pantalla de inicio (gratis, sin tienda). No sale si ya está instalada o se abrió desde Play.
+// En Android con Chrome el botón abre el diálogo de instalación; si el navegador no lo ofrece, se explican los pasos a mano.
+let INSTALL_EVT=null;
+function isInstalled(){try{return FROM_PLAY||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();INSTALL_EVT=e;try{if(D)render()}catch(_){}});
+window.addEventListener('appinstalled',function(){INSTALL_EVT=null;try{if(D){(D.ui.install=D.ui.install||{}).done=true;save();render();toast('¡MyFin instalada! Ya la tienes en tu pantalla de inicio.')}}catch(_){}});
+function installCard(){
+  if(!D||isInstalled())return'';
+  const ua=navigator.userAgent,android=/android/i.test(ua),ios=/iphone|ipad|ipod/i.test(ua);
+  if(!android&&!ios)return'';                                   // en el ordenador no se muestra
+  const t=D.ui.install||{};if(t.done)return'';
+  if(t.later&&Date.now()<t.later)return'';
+  let body;
+  if(android&&INSTALL_EVT)body='<button class="btn" onclick="A.installApp()">📲 Instalar MyFin</button>';
+  else if(android)body='<p class="tiny" style="margin:4px 0 8px">Abre esta página en <b>Chrome</b>, toca el menú <b>⋮</b> (arriba a la derecha) y elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</p>';
+  else body='<p class="tiny" style="margin:4px 0 8px">Abre esta página en <b>Safari</b>, toca el botón <b>Compartir</b> (el cuadrado con la flecha) y elige <b>«Añadir a pantalla de inicio»</b>.</p>';
+  return'<div class="card" style="border:2px solid var(--pri)"><h3>📲 Tenla en tu móvil como una app</h3>'+
+   '<p class="tiny" style="margin:4px 0 8px">Añade MyFin a tu pantalla de inicio: se abre con su icono y a pantalla completa. Es gratis y no ocupa casi nada.</p>'+
+   body+
+   '<div class="mini"><button class="btn sec sm" onclick="A.installSet(\'done\')">Ya la tengo</button><button class="btn ghost sm" onclick="A.installSet(\'later\')">Ahora no</button></div></div>'
+}
+A.installApp=async function(){
+  if(!INSTALL_EVT)return;
+  const e=INSTALL_EVT;INSTALL_EVT=null;
+  try{await e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted'){(D.ui.install=D.ui.install||{}).done=true;save()}}catch(_){}
+  render()
+};
+A.installSet=function(w){const t=D.ui.install=D.ui.install||{};if(w==='done')t.done=true;else t.later=Date.now()+7*864e5;save();render()};
+const _vHomeI=vHome;
+vHome=function(){const h=_vHomeI(),c=installCard();if(!c)return h;const at=h.indexOf('<div class="card"><h3>Tu mes, de verdad</h3>');return at>=0?h.slice(0,at)+c+h.slice(at):h+c};
+
+/* ============ LÍMITE DE IMPORTES ============ */
+// Ningún campo numérico admite más de 100 millones (en positivo o negativo). Se corrige antes de que la app lea el valor
+// (escucha en fase de captura, así los oninput/onchange de cada campo ya reciben la cifra corregida) y se avisa.
+const MAX_AMT=100000000;
+document.addEventListener('input',function(e){
+  const t=e.target;if(!t||t.tagName!=='INPUT')return;
+  if(t.type!=='number'&&t.getAttribute('inputmode')!=='decimal')return;
+  const s=String(t.value),v=parseFloat(s.indexOf(',')>=0?s.replace(/\./g,'').replace(',','.'):s);
+  if(t.type==='number'){const n=parseFloat(t.value);if(!(Math.abs(n)>MAX_AMT))return;t.value=String(n<0?-MAX_AMT:MAX_AMT)}
+  else{if(!(Math.abs(v)>MAX_AMT))return;t.value=String(v<0?-MAX_AMT:MAX_AMT)}
+  try{toast('El máximo es 100.000.000 €. Revisa la cifra.')}catch(_){}
+},true);
 
 /* ============ ARRANQUE ============ */
 (function init(){

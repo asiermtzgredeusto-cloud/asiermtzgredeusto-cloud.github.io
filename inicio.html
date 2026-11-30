@@ -1,8 +1,29 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MyFin · Organiza tu dinero sin complicarte</title><meta name="description" content="MyFin es una app gratuita para hacer tu presupuesto, controlar tus gastos, seguir tus ahorros y llevar el registro de tus inversiones."><style>body{margin:0;background:#f4f5fb;color:#1b1e3a;font:16px/1.65 system-ui,sans-serif}main{max-width:850px;margin:36px auto;padding:30px;background:white;border-radius:18px}h1{line-height:1.2;margin-bottom:4px}h2{font-size:1.2rem;margin-top:30px}a{color:#4338ca;overflow-wrap:anywhere}.btn{display:inline-block;background:#4F46E5;color:white;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:600;margin-top:10px}.notice{padding:16px;background:#eef0ff;border-radius:12px}footer{margin-top:36px;border-top:1px solid #ddd;padding-top:18px}@media(max-width:600px){main{margin:12px;padding:22px}}</style></head><body><main>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MyFin · Organiza tu dinero sin complicarte</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="description" content="MyFin es una app gratuita para hacer tu presupuesto, controlar tus gastos, seguir tus ahorros y llevar el registro de tus inversiones."><style>body{margin:0;background:#f4f5fb;color:#1b1e3a;font:16px/1.65 system-ui,sans-serif}main{max-width:850px;margin:36px auto;padding:30px;background:white;border-radius:18px}h1{line-height:1.2;margin-bottom:4px}h2{font-size:1.2rem;margin-top:30px}a{color:#4338ca;overflow-wrap:anywhere}.btn{display:inline-block;background:#4F46E5;color:white;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:600;margin-top:10px}.notice{padding:16px;background:#eef0ff;border-radius:12px}footer{margin-top:36px;border-top:1px solid #ddd;padding-top:18px}@media(max-width:600px){main{margin:12px;padding:22px}}</style></head><body><main>
 <div style="font-size:48px">💸</div>
 <h1>MyFin</h1>
 <p><b>Organiza tu dinero sin complicarte.</b> MyFin es una app gratuita para saber cuánto puedes gastar cada mes, cuánto ahorras y cómo van tus inversiones.</p>
 <a class="btn" href="index.html">Abrir MyFin</a>
+
+<div class="notice" id="instalar" style="margin-top:22px;display:none">
+<b>📲 ¿Tienes el móvil a mano? Tenla como una app.</b>
+<p id="inst-txt" style="margin:6px 0 0"></p>
+<button class="btn" id="inst-btn" style="display:none;border:0;font:inherit;font-weight:600;cursor:pointer">Instalar MyFin</button>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('instalar'),txt=document.getElementById('inst-txt'),btn=document.getElementById('inst-btn'),evt=null;
+  var ua=navigator.userAgent,android=/android/i.test(ua),ios=/iphone|ipad|ipod/i.test(ua);
+  var installed=false;try{installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){}
+  if(installed||(!android&&!ios))return;
+  box.style.display='block';
+  txt.innerHTML=android?'Abre esta página en <b>Chrome</b>, toca el menú <b>⋮</b> y elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>. Gratis y sin tienda.'
+    :'Abre esta página en <b>Safari</b>, toca <b>Compartir</b> (el cuadrado con la flecha) y elige <b>«Añadir a pantalla de inicio»</b>. Gratis y sin tienda.';
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evt=e;txt.textContent='Se añade a tu pantalla de inicio con su icono y se abre a pantalla completa. Gratis y sin tienda.';btn.style.display='inline-block'});
+  btn.onclick=function(){if(!evt)return;evt.prompt();evt.userChoice.then(function(){evt=null;btn.style.display='none'})};
+  window.addEventListener('appinstalled',function(){box.innerHTML='<b>¡Listo! MyFin ya está en tu pantalla de inicio.</b>'});
+  try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+})();
+</script>
 
 <h2>Qué puedes hacer</h2>
 <ul>
@@ -13,6 +34,15 @@
 <li>Seguir objetivos de ahorro.</li>
 <li>Llevar el registro de tu cartera de inversión (aportado, valor, ganancia y rentabilidad real), con importación del historial de Trade Republic.</li>
 </ul>
+
+<h2>🚀 Próximamente</h2>
+<ul>
+<li><b>Conexión con tu banco:</b> los movimientos entrarán solos, sin importar extractos.</li>
+<li><b>Datos de mercado:</b> los precios de tus inversiones se actualizarán solos en la cartera.</li>
+<li><b>App en Google Play:</b> podrás descargarla desde la tienda. Mientras tanto, puedes instalarla desde esta página.</li>
+<li><b>Exportar a Google:</b> copia de seguridad en tu Google Drive y exportar a Google Sheets.</li>
+</ul>
+<p>¿Echas algo en falta? <a href="mailto:myfin.contacto@gmail.com?subject=Idea%20para%20MyFin">Cuéntamelo</a>.</p>
 
 <h2>Cómo se usan tus datos</h2>
 <p>Puedes usar MyFin sin cuenta: tus datos se quedan solo en tu dispositivo. Si prefieres tenerlos en el móvil y en el ordenador, entra con tu cuenta de Google. MyFin solo recibe de Google tu nombre, tu correo y tu foto de perfil, y los usa únicamente para identificar tu cuenta y guardar tus datos financieros en un servidor de la Unión Europea, donde solo tú puedes verlos. MyFin no lee tu Gmail, tu Drive ni ningún otro dato de tu cuenta de Google, no vende datos y no muestra publicidad.</p>
