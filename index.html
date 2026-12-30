@@ -4,11 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4F46E5"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>MyFin</title>
+<title>MyFin · App gratis para tu presupuesto y tus gastos</title>
+<meta name="description" content="Haz tu presupuesto del mes, apunta tus gastos y mira cuánto te queda en cada categoría. Es gratis y puedes usarla sin cuenta."><link rel="canonical" href="https://myfin-app.pages.dev/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MyFin"><meta property="og:locale" content="es_ES"><meta property="og:title" content="MyFin · Organiza tu dinero sin complicarte"><meta property="og:description" content="Haz tu presupuesto del mes, apunta tus gastos y mira cuánto te queda en cada categoría. Es gratis y puedes usarla sin cuenta."><meta property="og:url" content="https://myfin-app.pages.dev/"><meta property="og:image" content="https://myfin-app.pages.dev/compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MyFin, app gratis para organizar tu dinero"><meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--bg:#F4F5FB;--card:#fff;--tx:#1B1E3A;--mut:#6B7094;--pri:#4F46E5;--prif:#4F46E5;--pri2:#EEF0FF;--ok:#16A34A;--warn:#F59E0B;--bad:#DC2626;--line:#E4E6F2;--sh:0 4px 16px rgba(30,30,80,.07)}
+:root{--bg:#F4F5FB;--card:#fff;--tx:#1B1E3A;--mut:#5F6489;--pri:#4F46E5;--prif:#4F46E5;--pri2:#EEF0FF;--ok:#147A3A;--warn:#F59E0B;--warnt:#A84B08;--bad:#C81E1E;--line:#E4E6F2;--sh:0 4px 16px rgba(30,30,80,.07)}
 /* Modo oscuro: --pri es el morado para textos y líneas (claro, contraste ≥ 7:1 sobre las tarjetas); --prif es el relleno de los botones (texto blanco encima, contraste ≥ 5:1) */
-[data-theme=dark]{--bg:#0F1020;--card:#1A1B30;--tx:#EEF0FF;--mut:#A3A7CC;--pri:#B4B0FF;--prif:#5B54E8;--pri2:#2A2B55;--line:#34366A;--sh:none}
+[data-theme=dark]{--bg:#0F1020;--card:#1A1B30;--tx:#EEF0FF;--mut:#A3A7CC;--pri:#B4B0FF;--prif:#5B54E8;--pri2:#2A2B55;--ok:#22C55E;--warnt:#F59E0B;--bad:#F87171;--line:#34366A;--sh:none}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
 #app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;padding:16px 16px 100px}
@@ -22,7 +24,7 @@ p{color:var(--mut);line-height:1.45}
 .grid3 b{display:block;font-size:15px}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:var(--prif);color:#fff;cursor:pointer;margin:8px 0}
 .btn.sec{background:var(--pri2);color:var(--pri)}.btn.ghost{background:none;color:var(--mut);font-weight:600}
-.btn.danger{background:#FEE2E2;color:var(--bad)}.btn:disabled{opacity:.4}
+.btn.danger{background:#FEE2E2;color:#B91C1C}.btn:disabled{opacity:.4}
 .btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:13px;margin:2px}
 input,select{width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--tx);font-size:16px;margin:6px 0}
 label{font-size:13px;color:var(--mut);font-weight:600}
@@ -38,7 +40,8 @@ label{font-size:13px;color:var(--mut);font-weight:600}
 .insight.ok{background:#DCFCE7;color:#14532D}.insight.warn{background:#FEF3C7;color:#78350F}.insight.bad{background:#FEE2E2;color:#7F1D1D}
 .sum{position:sticky;top:0;z-index:5;background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--sh);font-size:13px}
 .sum .row{padding:2px 0}.neg{color:var(--bad);font-weight:700}.pos{color:var(--ok);font-weight:700}
-.dr{display:grid;grid-template-columns:1fr 110px 70px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) 110px 70px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+a{color:var(--pri)}
 .dr input{margin:0;padding:9px;text-align:right}.dr .c{text-align:right;color:var(--mut);font-size:13px}
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);display:flex;justify-content:space-around;align-items:center;padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:10}
 nav button{background:none;border:0;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;flex:1}
@@ -69,6 +72,7 @@ nav .plus{flex:0 0 58px;height:58px;border-radius:50%;background:var(--prif);col
 svg text{font-family:inherit}
 .onlyprint{display:none}
 @media print{body{background:#fff}nav,#toast,.noprint,.modal,.seg{display:none!important}#app{max-width:none;padding:0}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.onlyprint{display:block}.hero{background:#4F46E5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}svg,.pv .b i,.prog i,.cal .d{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:430px){.dr{grid-template-columns:minmax(0,1fr) 84px 50px}.dr .tiny span{white-space:normal!important}.dr .tiny .btn.sm{padding:6px 7px!important;font-size:12px;margin:2px 1px}}
 </style>
 </head>
 <body>
@@ -80,7 +84,7 @@ svg text{font-family:inherit}
 const KEY='myfin_v1';
 let DB; try{DB=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){DB=null}
 DB=DB||{users:{},session:null};
-const persist=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('⚠️ No se ha podido guardar: el navegador no tiene espacio. Descarga una copia desde Perfil.')}};
 let D=null;
 const CATS0=[['vivienda','🏠','Vivienda',35],['comida','🍽️','Comida',20],['transporte','🚌','Transporte',7],['ocio','🎉','Ocio',12],['suscripciones','📺','Suscripciones',3],['compras','🛍️','Compras',8],['deporte','🏋️','Deporte',4],['estudios','📚','Estudios',5],['otros','📦','Otros',6]];
 const S={screen:'welcome',tab:'home',view:null,auth:{mode:'new',email:'',pass:'',name:'',err:''},ob:{step:3,type:'fixed',income:'',saveMode:'none',saveValue:'',method:'manual'},
@@ -91,6 +95,23 @@ const $id=i=>document.getElementById(i);
 const r2=n=>Math.round((+n||0)*100)/100;
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?0:n};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Para meter un texto dentro de un onclick="A.x('…')": primero se protege para JavaScript y luego para HTML.
+const jsq=s=>esc(String(s).replace(/[\\']/g,'\\$&').replace(/[\r\n\u2028\u2029]/g,' '));
+// Los datos pueden venir de fuera (copia JSON, nube, extractos). Fuera de los campos de texto libre, que siempre se pintan
+// con esc(), ningún valor necesita comillas ni < >: se quitan aquí, el único sitio por el que pasan todos (ensureData).
+const LIBRE=/^(name|note|label|desc|bid|key|email|clientId|tk)$/,CLAVE_ID=/^(alloc|carry|bonus|months|pending)$/,MALA=k=>k==='__proto__'||k==='constructor'||k==='prototype';
+const sinHtml=s=>s.replace(/[<>"'`\\&]/g,'');
+const invKey=(isin,name)=>{const k=isin||name.toLowerCase();return k in {}?k+'_':k};
+function limpia(o,campo){
+  if(typeof o==='string')return LIBRE.test(campo||'')?(campo==='key'&&o in {}?o+'_':o):sinHtml(o);
+  if(Array.isArray(o)){for(let i=0;i<o.length;i++)o[i]=limpia(o[i],campo);return o}
+  if(!o||typeof o!=='object')return o;
+  Object.keys(o).forEach(k=>{if(MALA(k)){delete o[k];return}const v=limpia(o[k],campo==='tk'?campo:k),n=CLAVE_ID.test(campo||'')?sinHtml(k):k;if(n!==k)delete o[k];o[n]=v});
+  return o
+}
+const MAX_MB=15,pesaMucho=f=>{if(f.size<=MAX_MB*1048576)return false;toast('El archivo pesa demasiado: el máximo son '+MAX_MB+' MB');return true};
+// Carga una librería de otra web solo si es byte a byte la que se revisó (integrity).
+const loadLib=(src,sri,err)=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.integrity=sri;s.crossOrigin='anonymous';s.onload=res;s.onerror=()=>rej(new Error(err));document.head.appendChild(s)});
 const money=n=>{const v=r2(n);return v.toLocaleString('es-ES',{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2})+' €'};
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -290,7 +311,7 @@ function vAuthOld(){const a=S.auth,n=a.mode==='new';
   return '<button class="btn ghost sm" onclick="S.screen=\'welcome\';render()">← Atrás</button><h2>'+(n?'Crea tu cuenta':'Inicia sesión')+'</h2>'+
   (n?'<label>Nombre</label><input placeholder="Tu nombre" value="'+esc(a.name)+'" oninput="A.authSet(\'name\',this.value)">':'')+
   '<label>Email</label><input type="email" placeholder="tu@email.com" value="'+esc(a.email)+'" oninput="A.authSet(\'email\',this.value)">'+
-  '<label>Contraseña</label><input type="password" placeholder="Mínimo 6 caracteres" value="'+esc(a.pass)+'" oninput="A.authSet(\'pass\',this.value)">'+
+  '<label>Contraseña</label><input type="password" placeholder="'+(a.mode==='new'?'Mínimo 8 caracteres':'')+'" value="'+esc(a.pass)+'" oninput="A.authSet(\'pass\',this.value)">'+
   (a.err?'<div class="neg">'+esc(a.err)+'</div>':'')+
   '<button class="btn" onclick="A.submitAuth()">Continuar</button><button class="btn sec" onclick="A.googleLogin()">Continuar con Google</button>'+
   '<p class="tiny center">Perfil local: tus datos se guardan solo en este navegador. La contraseña separa perfiles en este dispositivo, pero no cifra los datos ni sirve para recuperarlos desde otro: haz copias de seguridad.</p>'}
@@ -439,7 +460,7 @@ function render(){
 
 /* ============ V2: DATOS NUEVOS ============ */
 S.wl={seg:'cuentas',months:12,exp:''};S.g={busy:''};
-function ensureData(){D.goals=D.goals||[];D.rules=D.rules||{};D.pending=D.pending||{};D.accounts=D.accounts||[];D.flows=D.flows||[];D.atx=D.atx||[];D.settings.google=D.settings.google||{clientId:'',auto:false};if(D.settings.taxPct===undefined)D.settings.taxPct=0;if(!D.plan)D.plan=DEFAULT_PLAN;D.inv=D.inv||{};D.inv.tx=D.inv.tx||[];D.inv.px=D.inv.px||{};D.inv.tk=D.inv.tk||{};D.snaps=D.snaps||[];ensureV9()}
+function ensureData(){limpia(D);D.goals=D.goals||[];D.rules=D.rules||{};D.pending=D.pending||{};D.accounts=D.accounts||[];D.flows=D.flows||[];D.atx=D.atx||[];D.settings.google=D.settings.google||{clientId:'',auto:false};if(D.settings.taxPct===undefined)D.settings.taxPct=0;if(!D.plan)D.plan=DEFAULT_PLAN;D.inv=D.inv||{};D.inv.tx=D.inv.tx||[];D.inv.px=D.inv.px||{};D.inv.tk=D.inv.tk||{};D.snaps=D.snaps||[];ensureV9()}
 const goalSaved=g=>r2(g.contribs.reduce((s,c)=>s+c.amount,0));
 const goalMonth=(g,k)=>r2(g.contribs.filter(c=>c.month===k).reduce((s,c)=>s+c.amount,0));
 const monthDiff=(a,b)=>{const[ay,am]=a.split('-').map(Number),[by,bm]=b.split('-').map(Number);return(by-ay)*12+(bm-am)};
@@ -659,9 +680,11 @@ const IMP={
     return{rows:rows,info:rows.length?'':'No he encontrado filas con fecha e importe.'}
   },
   async pdfLines(buf){
-    if(!window.pdfjsLib){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=res;s.onerror=()=>rej(new Error('No se pudo cargar el lector de PDF (¿sin conexión?)'));document.head.appendChild(s)});
-      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
-    const pdf=await pdfjsLib.getDocument({data:buf}).promise,lines=[];
+    const V='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',E='No se pudo cargar el lector de PDF (¿sin conexión?)';
+    if(!window.pdfjsLib)await loadLib(V+'pdf.min.js','sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e',E);
+    if(!pdfjsLib.GlobalWorkerOptions.workerSrc){const r=await fetch(V+'pdf.worker.min.js',{integrity:'sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2'}).catch(()=>{throw new Error(E)});pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(await r.blob())}
+    // isEvalSupported:false evita que un PDF preparado ejecute código (CVE-2024-4367)
+    const pdf=await pdfjsLib.getDocument({data:buf,isEvalSupported:false}).promise,lines=[];
     for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p),tc=await pg.getTextContent(),by={};
       tc.items.forEach(it=>{const y=Math.round(it.transform[5]/3);(by[y]=by[y]||[]).push(it)});
       Object.keys(by).map(Number).sort((a,b)=>b-a).forEach(y=>lines.push(by[y].sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join(' ').replace(/\s+/g,' ').trim()))}
@@ -892,8 +915,10 @@ function vReport(){
 A.repSeg=function(s){S.rep.seg=s;S.rep.day=null;render()};
 A.repDay=function(d){S.rep.day=S.rep.day===d?null:d;render()};
 A.printReport=function(){window.print()};
+// Un texto que empieza por = + - @ lo ejecutaría Excel como fórmula: se le pone un apóstrofo delante.
+const csvTxt=s=>'"'+String(s).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';
 A.exportMonth=function(){
-  const k=S.view,rows=['Fecha;Categoria;Importe;Nota'].concat(monthExp(k).slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>[e.date,(catOf(e.cat)||{name:'Sin categoria'}).name,String(e.amount).replace('.',','),'"'+(e.note||'').replace(/"/g,'""')+'"'].join(';')));
+  const k=S.view,rows=['Fecha;Categoria;Importe;Nota'].concat(monthExp(k).slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>[e.date,csvTxt((catOf(e.cat)||{name:'Sin categoria'}).name),String(e.amount).replace('.',','),csvTxt(e.note||'')].join(';')));
   const b=new Blob(['\uFEFF'+rows.join('\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='myfin-'+k+'.csv';a.click()
 };
 
@@ -1071,7 +1096,7 @@ function wFlujos(){
   if(!D.flows.length)h+='<div class="empty">Aún no tienes flujos. Crea uno para la paga, un traspaso o una aportación a inversión.</div>';
   h+=D.flows.map(f=>{const c=dueCount(f);
     return'<div class="card"><div class="row"><h3>'+esc(f.name)+'</h3><b>'+money(f.amount)+'</b></div><p class="tiny" style="margin:4px 0">'+esc(accName(f.from))+' → '+esc(accName(f.to))+' · día '+f.day+' de cada mes · '+(f.auto?'🤖 automático':'manual')+'</p>'+
-     '<p class="tiny" style="margin:0">Último mes aplicado: '+(f.last?mLabel(f.last):'—')+(c>0?' · <b style="color:var(--warn)">'+c+' pendiente'+(c>1?'s':'')+'</b>':'')+'</p>'+
+     '<p class="tiny" style="margin:0">Último mes aplicado: '+(f.last?mLabel(f.last):'—')+(c>0?' · <b style="color:var(--warnt)">'+c+' pendiente'+(c>1?'s':'')+'</b>':'')+'</p>'+
      '<div class="mini" style="flex-wrap:wrap"><button class="btn '+(c>0?'':'sec')+' sm" onclick="A.flowNow(\''+f.id+'\')">'+(c>0?'Aplicar ahora':'Repetir ahora')+'</button><button class="btn sec sm" onclick="A.flowAuto(\''+f.id+'\')">'+(f.auto?'Pasar a manual':'Automatizar')+'</button><button class="btn sec sm" onclick="A.modal(\'flow\',\''+f.id+'\')">✏️</button><button class="btn danger sm" onclick="A.delFlow(\''+f.id+'\')">🗑️</button></div></div>'}).join('');
   return h
 }
@@ -1184,7 +1209,7 @@ function googleCardOld(){
 }
 
 A.importData=function(inp){const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=function(){try{const o=JSON.parse(rd.result);if(!o||!o.cats||!o.months)throw new Error('Archivo no válido');if(!confirm('Esto reemplazará los datos actuales de esta cuenta. ¿Continuar?'))return;DB.users[DB.session].data=o;D=o;save();applyTheme();toast('Datos importados');S.view=curKey();A.go('home')}catch(e){toast('No se pudo importar: '+e.message)}};rd.readAsText(f)};
-window.addEventListener('error',function(e){const a=document.getElementById('app');if(a&&!a.innerHTML.trim())a.innerHTML='<div style="padding:24px"><h2>Algo ha fallado</h2><p>'+String(e.message)+'</p><p>Haz una captura y envíamela.</p></div>'});
+window.addEventListener('error',function(e){const a=document.getElementById('app');if(a&&!a.innerHTML.trim()){a.innerHTML='<div style="padding:24px"><h2>Algo ha fallado</h2><p></p><p>Haz una captura y envíamela.</p></div>';a.querySelector('p').textContent=String(e.message)}});
 
 /* ============ V5: PLAN GRATIS/PLUS, PAGO CON CUENTA, GOOGLE ============ */
 const DEV_MODE=false;           // versión Play Store: sin botones de prueba de plan
@@ -1362,7 +1387,7 @@ function wCartera(){
      '<p class="tiny" style="margin:4px 0">'+(p.isin?esc(p.isin)+' · ':'')+(p.units>0?fmtU(p.units)+' uds · coste medio '+money(p.cost/p.units)+' · '+(p.price!=null?'precio '+money(p.price)+' ('+fmtD(p.pdate)+')':'sin precio'):'')+'</p>'+
      (p.units>0?'<div class="sub"><span>Aportado '+money(p.cost)+'</span><span class="'+(p.pl!=null&&p.pl<0?'neg':'pos')+'">'+(p.pl!=null?(p.pl>=0?'+':'')+money(p.pl)+(p.plPct!=null?' ('+p.plPct.toFixed(1)+'%)':''):'—')+'</span></div>':'')+
      (p.div?'<p class="tiny" style="margin:2px 0">Dividendos: '+money(p.div)+'</p>':'')+
-     '<div class="mini" style="flex-wrap:wrap"><button class="btn sec sm" onclick="A.modal(\'px\',\''+esc(p.key)+'\')">Actualizar precio</button><button class="btn sec sm" onclick="A.modal(\'invtx\',\''+esc(p.key)+'\')">+ Operación</button></div>'+
+     '<div class="mini" style="flex-wrap:wrap"><button class="btn sec sm" onclick="A.modal(\'px\',\''+jsq(p.key)+'\')">Actualizar precio</button><button class="btn sec sm" onclick="A.modal(\'invtx\',\''+jsq(p.key)+'\')">+ Operación</button></div>'+
      '<details style="margin-top:6px"><summary class="tiny">Historial ('+hist.length+')</summary>'+hist.map(t=>'<div class="mv" style="padding:6px 0"><div><b>'+({buy:'Compra',sell:'Venta',div:'Dividendo'}[t.type]||t.type)+' '+(t.units?fmtU(t.units)+' uds ':'')+'· '+money(t.amount)+'</b><small>'+fmtD(t.date)+'</small></div><button class="btn danger sm" onclick="A.invDel(\''+t.id+'\')">✕</button></div>').join('')+'</details></div>'}).join('');
   h+=invLinkCard(P);
   h+=invSearchCard()+priceCard();
@@ -1449,13 +1474,13 @@ const TR={
 };
 A.trOpen=function(){if(!needPlus('invest'))return;S.tr={rows:null,info:'',name:'',text:''};A.go('trimp')};
 A.trText=function(v){S.tr.text=v};
-A.trFile=function(inp){const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();S.tr.name=f.name;rd.onload=function(){S.tr.text=IMP.decode(rd.result);A.trParse()};rd.readAsArrayBuffer(f)};
+A.trFile=function(inp){const f=inp.files&&inp.files[0];if(!f||pesaMucho(f))return;const rd=new FileReader();S.tr.name=f.name;rd.onload=function(){S.tr.text=IMP.decode(rd.result);A.trParse()};rd.readAsArrayBuffer(f)};
 A.trParse=function(){
   const r=TR.parse(S.tr.text||'');S.tr.info=r.info;
   if(!r.rows.length){S.tr.rows=null;render();return}
   const seen={};
   S.tr.rows=r.rows.map((o,i)=>{
-    const key=o.isin||o.name.toLowerCase(),base=o.rid||(o.date+'|'+o.cls+'|'+key+'|'+o.units+'|'+o.amount);seen[base]=(seen[base]||0)+1;const bid=base+(o.rid?'':'#'+seen[base]);
+    const key=invKey(o.isin,o.name),base=o.rid||(o.date+'|'+o.cls+'|'+key+'|'+o.units+'|'+o.amount);seen[base]=(seen[base]||0)+1;const bid=base+(o.rid?'':'#'+seen[base]);
     const dup=D.inv.tx.some(t=>t.bid===bid),corr=/correct|korrig|storno|cancel/i.test(o.types.join(' ')+' '+o.desc);
     return Object.assign(o,{i:i,key:key,bid:bid,dup:dup,corr:corr,sel:!dup&&!corr&&o.cls!=='skip'})});
   render()
@@ -1505,7 +1530,7 @@ function invOk(M){
   if(M.type==='invtx'){
     if(!needPlus('invest'))return true;
     const name=(f.name||'').trim(),isin=(f.isin||'').trim().toUpperCase();if(!name){toast('Ponle un nombre');return true}
-    const key=isin||name.toLowerCase();let t;
+    const key=invKey(isin,name);let t;
     if(f.type==='div'){const a=num(f.amount);if(a<=0){toast('Introduce el importe cobrado');return true}t={type:'div',amount:r2(a),units:0,price:0,fee:0}}
     else{const u=num(f.units),p=num(f.price);if(u<=0||p<=0){toast('Introduce participaciones y precio');return true}t={type:f.type,units:u,price:p,amount:r2(u*p),fee:r2(num(f.fee))}}
     D.inv.tx.push(Object.assign({id:uid(),date:f.date||todayISO(),key:key,name:name,isin:isin},t));
@@ -1697,14 +1722,14 @@ function mkDetail(){
    '<div id="mkTip" class="tiny" style="min-height:18px;margin:4px 0">'+def+'</div>'+ch+
    '<div class="kpis" style="margin-top:8px"><div class="kpi"><small>Máximo del periodo</small><b>'+nfmt(hi,c.currency)+'</b></div><div class="kpi"><small>Mínimo del periodo</small><b>'+nfmt(lo,c.currency)+'</b></div></div>'+
    '<p class="tiny" style="margin:8px 0 0">'+esc(c.exchange||'')+(c.type?' · '+esc(c.type):'')+' · '+esc(c.currency||'')+(upd?' · dato de '+ageTxt(c.asof)+(S.mk.loading?' (actualizando…)':''):'')+'</p>'+
-   '<div class="mini" style="flex-wrap:wrap"><button class="btn sec sm" onclick="A.mkReload()">🔄 Actualizar</button>'+(inW?'':'<button class="btn sec sm" onclick="A.mkFollow()">⭐ Seguir</button>')+'<button class="btn sec sm" onclick="A.mkToCart(\''+esc(sel)+'\')">+ A mi cartera</button></div></div>'
+   '<div class="mini" style="flex-wrap:wrap"><button class="btn sec sm" onclick="A.mkReload()">🔄 Actualizar</button>'+(inW?'':'<button class="btn sec sm" onclick="A.mkFollow()">⭐ Seguir</button>')+'<button class="btn sec sm" onclick="A.mkToCart(\''+jsq(sel)+'\')">+ A mi cartera</button></div></div>'
 }
 function mkRows(){
   const rg=S.mk.range,sm=(S.mk.sum[rg]||{}).data||{};
   return watch().map(w=>{const q=sm[w.s],up=q&&q.pct>=0;
-    return'<div class="mv" style="cursor:pointer;'+(S.mk.sel===w.s?'background:var(--pri2);border-radius:12px;padding-left:8px;padding-right:8px;':'')+'" onclick="A.mkPick(\''+esc(w.s)+'\')"><div style="min-width:0;flex:1"><div class="a" style="font-size:14px;overflow-wrap:anywhere">'+esc(w.n)+'</div><small>'+esc(w.s)+'</small></div>'+
+    return'<div class="mv" style="cursor:pointer;'+(S.mk.sel===w.s?'background:var(--pri2);border-radius:12px;padding-left:8px;padding-right:8px;':'')+'" onclick="A.mkPick(\''+jsq(w.s)+'\')"><div style="min-width:0;flex:1"><div class="a" style="font-size:14px;overflow-wrap:anywhere">'+esc(w.n)+'</div><small>'+esc(w.s)+'</small></div>'+
      (q&&!q.error?sparkSvg(q.spark,up)+'<div style="text-align:right;min-width:78px"><b style="font-size:14px">'+nfmt(q.price,'')+'</b><div class="'+(up?'pos':'neg')+'" style="font-size:12px">'+pctTxt(q.pct)+'</div></div>':'<div class="tiny" style="min-width:80px;text-align:right">'+(q&&q.error?'sin datos':'…')+'</div>')+
-     '<button class="btn danger sm" style="padding:4px 8px" onclick="event.stopPropagation();A.mkUnwatch(\''+esc(w.s)+'\')">✕</button></div>'}).join('')
+     '<button class="btn danger sm" style="padding:4px 8px" onclick="event.stopPropagation();A.mkUnwatch(\''+jsq(w.s)+'\')">✕</button></div>'}).join('')
 }
 function mkSearchBlock(){
   return'<div class="card"><h3>🔎 Buscar cualquier índice, ETF o acción</h3><div class="row" style="margin-top:6px"><input placeholder="Nombre, ticker o ISIN (p. ej. IE00BK5BQT80)" value="'+esc(S.mk.q)+'" oninput="A.mkQ(this.value)" style="margin:0"><button class="btn sm" onclick="A.mkSearch()">Buscar</button></div>'+
@@ -2337,7 +2362,7 @@ function loadData(o,msg){
   D.goals.forEach(x=>{['fromAcc','toAcc','resAcc'].forEach(f=>{if(x[f]&&!accById(x[f]))x[f]=''})});
   save();applyTheme();toast(msg);S.view=curKey();A.go('home');return true
 }
-A.importData=function(inp){const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=function(){let o;try{o=JSON.parse(rd.result)}catch(e){toast('El archivo no es un JSON válido');return}loadData(o,'Datos importados')};rd.readAsText(f)};
+A.importData=function(inp){const f=inp.files&&inp.files[0];if(!f||pesaMucho(f))return;const rd=new FileReader();rd.onload=function(){let o;try{o=JSON.parse(rd.result)}catch(e){toast('El archivo no es un JSON válido');return}loadData(o,'Datos importados')};rd.readAsText(f)};
 A.bakNow=function(){autoBackup(true,'manual');toast('Copia guardada en este dispositivo');render()};
 A.bakRestore=function(i){const b=bakList()[i];if(!b)return;let o;try{o=JSON.parse(b.data)}catch(e){toast('Esa copia está dañada');return}loadData(o,'Copia del '+fmtD(b.d)+' restaurada')};
 A.bakTest=function(){
@@ -2357,27 +2382,28 @@ function vProfile(){
 }
 const _al9=A.afterLogin;
 A.afterLogin=function(){try{autoBackup()}catch(e){}return _al9.call(A)};
-async function pbk(pass,salt){
+const KDF_IT=600000;   // recomendación de OWASP para PBKDF2-SHA256; los perfiles antiguos (150.000) se actualizan al entrar
+async function pbk(pass,salt,it){
   const en=new TextEncoder(),k=await crypto.subtle.importKey('raw',en.encode(pass),'PBKDF2',false,['deriveBits']);
-  const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:en.encode(salt),iterations:150000,hash:'SHA-256'},k,256);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:en.encode(salt),iterations:it||150000,hash:'SHA-256'},k,256);
   return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')
 }
 const hasKdf=()=>!!(window.crypto&&crypto.subtle&&crypto.getRandomValues);
 async function setPass(u,pass){
-  if(hasKdf()){try{const s=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join('');u.hash=await pbk(pass,s);u.salt=s;u.kdf='pbkdf2';return}catch(e){}}
-  u.hash=await sha(pass);delete u.salt;delete u.kdf
+  if(hasKdf()){try{const s=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join('');u.hash=await pbk(pass,s,KDF_IT);u.salt=s;u.kdf='pbkdf2';u.it=KDF_IT;return}catch(e){}}
+  u.hash=await sha(pass);delete u.salt;delete u.kdf;delete u.it
 }
 A.submitAuth=async function(){
   const a=S.auth,email=a.email.trim().toLowerCase();
   if(!/^\S+@\S+\.\S+$/.test(email)){a.err='Introduce un email válido';return render()}
-  if(a.pass.length<6){a.err='La contraseña debe tener al menos 6 caracteres';return render()}
+  if(a.mode==='new'&&a.pass.length<8){a.err='La contraseña debe tener al menos 8 caracteres';return render()}
   if(a.mode==='new'){
     if(DB.users[email]){a.err='Ya existe un perfil con ese email en este dispositivo';return render()}
     const u=DB.users[email]={hash:'',data:newUserData(email,a.name.trim())};await setPass(u,a.pass);
     DB.session=email;D=u.data;ensureData();save();a.err='';a.pass='';S.screen='ob';S.ob.step=3;render()
   }else{
     const u=DB.users[email];let ok=false;
-    if(u&&u.kdf==='pbkdf2'&&hasKdf()){try{ok=(await pbk(a.pass,u.salt))===u.hash}catch(e){}}
+    if(u&&u.kdf==='pbkdf2'&&hasKdf()){try{ok=(await pbk(a.pass,u.salt,u.it))===u.hash;if(ok&&u.it!==KDF_IT)await setPass(u,a.pass)}catch(e){}}
     else if(u&&u.hash!=='google'){ok=u.hash===(await sha(a.pass))||u.hash===fhash(a.pass);if(ok)await setPass(u,a.pass)}
     if(!ok){a.err=u&&u.hash==='google'?'Este perfil se creó con Google: usa «Continuar con Google»':'Email o contraseña incorrectos';return render()}
     DB.session=email;D=u.data;persist();a.err='';a.pass='';A.afterLogin()
@@ -2498,7 +2524,7 @@ function targetCard(P){
   const pos=P.pos.filter(p=>p.units>0);if(pos.length<2)return'';
   const val=p=>p.value!=null?p.value:p.cost,tot=sumArr(pos.map(val)),T=D.inv.target,st=r2(sumArr(pos.map(p=>+T[p.key]||0))),ok=Math.abs(st-100)<0.6,am=num(S.inv.reb);
   let h='<div class="card"><h3>🎯 Reparto objetivo</h3><p class="tiny" style="margin:2px 0 6px">Pon el porcentaje que quieres de cada posición y verás cuánto te desvías.</p>'+
-   pos.map(p=>{const a=tot>0?val(p)/tot*100:0,t=+T[p.key]||0,d=a-t;return'<div class="dr" style="grid-template-columns:1fr 74px 78px"><div style="min-width:0;overflow-wrap:anywhere">'+esc(p.name.slice(0,34))+'<div class="tiny">ahora '+a.toFixed(1)+'%</div></div><input type="number" inputmode="decimal" placeholder="%" value="'+(t||'')+'" onchange="A.tgtSet(\''+esc(p.key)+'\',this.value)"><div class="c '+(t&&Math.abs(d)>=5?'neg':'')+'">'+(t?(d>=0?'+':'')+d.toFixed(1)+' pt':'—')+'</div></div>'}).join('');
+   pos.map(p=>{const a=tot>0?val(p)/tot*100:0,t=+T[p.key]||0,d=a-t;return'<div class="dr" style="grid-template-columns:1fr 74px 78px"><div style="min-width:0;overflow-wrap:anywhere">'+esc(p.name.slice(0,34))+'<div class="tiny">ahora '+a.toFixed(1)+'%</div></div><input type="number" inputmode="decimal" placeholder="%" value="'+(t||'')+'" onchange="A.tgtSet(\''+jsq(p.key)+'\',this.value)"><div class="c '+(t&&Math.abs(d)>=5?'neg':'')+'">'+(t?(d>=0?'+':'')+d.toFixed(1)+' pt':'—')+'</div></div>'}).join('');
   if(!st)return h+'</div>';
   if(!ok)return h+'<p class="tiny" style="margin:8px 0 0">Los objetivos suman '+st+'%: tienen que sumar 100.</p></div>';
   h+='<label style="display:block;margin-top:8px">¿Cuánto vas a aportar ahora? (€)</label><input type="number" inputmode="decimal" placeholder="163" value="'+esc(S.inv.reb)+'" onchange="A.rebSet(this.value)">';
@@ -2539,7 +2565,7 @@ function wCartera(){
      (p.units>0?'<p class="tiny" style="margin:0 0 4px">'+fmtU(p.units)+' uds · coste medio '+money(p.cost/p.units)+' · '+(p.priceN!=null?'precio '+nfmt(p.priceN,p.cur)+(fgn&&p.price!=null?' (= '+money(p.price)+', 1 € = '+(+fxRate(p.cur).toFixed(4))+' '+p.cur+')':'')+' del '+fmtD(p.pdate):'<b class="neg">sin precio</b>')+'</p>':'')+
      (p.units>0?'<div class="sub"><span>Aportado '+money(p.cost)+'</span><span class="'+(p.pl!=null&&p.pl<0?'neg':'pos')+'">'+(p.pl!=null?(p.pl>=0?'+':'')+money(p.pl)+(p.plPct!=null?' ('+p.plPct.toFixed(1)+'%)':''):'—')+'</span></div>':'')+
      (p.div?'<p class="tiny" style="margin:2px 0">Dividendos: '+money(p.div)+'</p>':'')+
-     '<div class="mini" style="flex-wrap:wrap"><button class="btn sec sm" onclick="A.modal(\'px\',\''+esc(p.key)+'\')">Actualizar precio</button><button class="btn sec sm" onclick="A.modal(\'invtx\',\''+esc(p.key)+'\')">+ Operación</button></div>'+
+     '<div class="mini" style="flex-wrap:wrap"><button class="btn sec sm" onclick="A.modal(\'px\',\''+jsq(p.key)+'\')">Actualizar precio</button><button class="btn sec sm" onclick="A.modal(\'invtx\',\''+jsq(p.key)+'\')">+ Operación</button></div>'+
      '<details style="margin-top:6px"><summary class="tiny">Historial ('+hist.length+')</summary>'+hist.map(t=>'<div class="mv" style="padding:6px 0"><div><b>'+({buy:'Compra',sell:'Venta',div:'Dividendo'}[t.type]||t.type)+' '+(t.units?fmtU(t.units)+' uds ':'')+'· '+money(t.amount)+'</b><small>'+fmtD(t.date)+(t.cur&&t.cur!=='EUR'?' · a '+t.price+' '+t.cur+' (1 € = '+t.fx+')':'')+(t.fee?' · comisión '+money(t.fee):'')+'</small></div><button class="btn danger sm" onclick="A.invDel(\''+t.id+'\')">✕</button></div>').join('')+'</details></div>'}).join('');
   h+=targetCard(P)+INV_LINKS;
   return h+'<p class="tiny">* Valor provisional. El coste medio que se usa aquí es orientativo y no equivale al cálculo fiscal (FIFO). Los datos de la cartera son informativos, no constituyen asesoramiento. Rentabilidades pasadas no garantizan resultados futuros. El valor se calcula con los precios que apuntas tú.</p>'
@@ -2588,7 +2614,7 @@ function wealthOkInv9(M,done){
   if(M.type==='invtx'){
     if(!needPlus('invest'))return true;
     const name=(f.name||'').trim(),isin=(f.isin||'').trim().toUpperCase();if(!name){toast('Ponle un nombre');return true}
-    const key=f.pos||isin||name.toLowerCase(),cur=f.cur||'EUR';let t,fx=1;
+    const key=f.pos||invKey(isin,name),cur=f.cur||'EUR';let t,fx=1;
     if(f.type==='div'){const a=num(f.amount);if(a<=0){toast('Introduce el importe cobrado');return true}t={type:'div',amount:r2(a),units:0,price:0,fee:0}}
     else{const u=num(f.units),p=num(f.price);if(u<=0||p<=0){toast('Introduce participaciones y precio');return true}
       if(cur!=='EUR'){fx=num(f.fx)||fxRate(cur)||0;if(!(fx>0)){toast('Indica el tipo de cambio (1 € = ? '+cur+')');return true}}
@@ -2654,7 +2680,7 @@ A.trParse=function(){
   if(!r.rows.length){S.tr.rows=null;render();return}
   const seen={};
   S.tr.rows=r.rows.map((o,i)=>{
-    const key=o.isin||o.name.toLowerCase(),base=o.rid||(o.date+'|'+o.cls+'|'+key+'|'+o.units+'|'+o.amount);seen[base]=(seen[base]||0)+1;const bid=base+(o.rid?'':'#'+seen[base]);
+    const key=invKey(o.isin,o.name),base=o.rid||(o.date+'|'+o.cls+'|'+key+'|'+o.units+'|'+o.amount);seen[base]=(seen[base]||0)+1;const bid=base+(o.rid?'':'#'+seen[base]);
     const dup=D.inv.tx.some(t=>t.bid===bid),corr=/correct|korrig|storno|cancel/i.test(o.types.join(' ')+' '+o.desc);
     const maybe=!dup&&o.cls!=='skip'&&D.inv.tx.some(t=>!t.bid&&t.date===o.date&&t.type===o.cls&&(t.key===key||(t.isin&&t.isin===o.isin))&&Math.abs((t.units||0)-(o.cls==='div'?0:o.units))<1e-4&&Math.abs(t.amount-o.amount)<Math.max(1,o.amount*0.02));
     return Object.assign(o,{i:i,key:key,bid:bid,dup:dup,corr:corr,maybe:maybe,sel:!dup&&!corr&&!maybe&&o.cls!=='skip'})});
@@ -2704,9 +2730,9 @@ async function mkLoad(){
 function mkRows(){
   const rg=S.mk.range,sm=(S.mk.sum[rg]||{}).data||{};
   return watch().map(w=>{const q=sm[w.s],up=q&&q.pct>=0,al=w.hi>0||w.lo>0,hit=w.hiHit||w.loHit;
-    return'<div class="mv" style="cursor:pointer;'+(S.mk.sel===w.s?'background:var(--pri2);border-radius:12px;padding-left:8px;padding-right:8px;':'')+'" onclick="A.mkPick(\''+esc(w.s)+'\')"><div style="min-width:0;flex:1"><div class="a" style="font-size:14px;overflow-wrap:anywhere">'+esc(w.n)+'</div><small>'+esc(w.s)+(hit?' · <b style="color:var(--warn)">🔔 alerta '+(w.hiHit?'por encima de '+w.hi:'por debajo de '+w.lo)+'</b>':al?' · alerta '+(w.hi?'↑'+w.hi+' ':'')+(w.lo?'↓'+w.lo:''):'')+'</small></div>'+
+    return'<div class="mv" style="cursor:pointer;'+(S.mk.sel===w.s?'background:var(--pri2);border-radius:12px;padding-left:8px;padding-right:8px;':'')+'" onclick="A.mkPick(\''+jsq(w.s)+'\')"><div style="min-width:0;flex:1"><div class="a" style="font-size:14px;overflow-wrap:anywhere">'+esc(w.n)+'</div><small>'+esc(w.s)+(hit?' · <b style="color:var(--warnt)">🔔 alerta '+(w.hiHit?'por encima de '+w.hi:'por debajo de '+w.lo)+'</b>':al?' · alerta '+(w.hi?'↑'+w.hi+' ':'')+(w.lo?'↓'+w.lo:''):'')+'</small></div>'+
      (q&&!q.error?sparkSvg(q.spark,up)+'<div style="text-align:right;min-width:78px"><b style="font-size:14px">'+nfmt(q.price,'')+'</b><div class="'+(up?'pos':'neg')+'" style="font-size:12px">'+pctTxt(q.pct)+'</div></div>':'<div class="tiny" style="min-width:80px;text-align:right">'+(q&&q.error?'sin datos':'…')+'</div>')+
-     '<div style="white-space:nowrap"><button class="btn sec sm" style="padding:4px 7px" title="Alerta de precio" onclick="event.stopPropagation();A.modal(\'alert\',\''+esc(w.s)+'\')">'+(al?'🔔':'🔕')+'</button><button class="btn danger sm" style="padding:4px 7px" onclick="event.stopPropagation();A.mkUnwatch(\''+esc(w.s)+'\')">✕</button></div></div>'}).join('')
+     '<div style="white-space:nowrap"><button class="btn sec sm" style="padding:4px 7px" title="Alerta de precio" onclick="event.stopPropagation();A.modal(\'alert\',\''+jsq(w.s)+'\')">'+(al?'🔔':'🔕')+'</button><button class="btn danger sm" style="padding:4px 7px" onclick="event.stopPropagation();A.mkUnwatch(\''+jsq(w.s)+'\')">✕</button></div></div>'}).join('')
 }
 const INV_LINKS='<div class="card"><h3>Investing.com</h3><p class="tiny" style="margin:2px 0 6px">Se abre en otra pestaña.</p><div class="chips"><a class="chip" href="https://es.investing.com/markets/" target="_blank" rel="noopener">Mercados</a><a class="chip" href="https://es.investing.com/economic-calendar/" target="_blank" rel="noopener">Calendario económico</a><a class="chip" href="https://es.investing.com/etfs/" target="_blank" rel="noopener">ETFs</a></div></div>';
 function wMarket(){return wMarketV9()+INV_LINKS}
@@ -2729,7 +2755,7 @@ function sbLoad(){
   return CL.loading=new Promise((res,rej)=>{
     const done=()=>{try{CL.sb=window.supabase.createClient(SUPA_URL,SUPA_KEY);CL.sb.auth.onAuthStateChange((ev,ses)=>{CL.user=ses?ses.user:null});res(CL.sb)}catch(e){CL.loading=null;rej(e)}};
     if(window.supabase&&window.supabase.createClient)return done();
-    const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=done;s.onerror=()=>{CL.loading=null;rej(new Error('No se pudo conectar con la nube (¿sin internet?)'))};document.head.appendChild(s)})
+    loadLib('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js','sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p','No se pudo conectar con la nube (¿sin internet?)').then(done,e=>{CL.loading=null;rej(e)})})
 }
 function cloudMsg(e){
   const m=String((e&&e.message)||e);
@@ -2846,7 +2872,7 @@ function cloudCard(){
   if(!D)return'';const m=D.settings.cloud,on=!!(m&&m.uid),live=cloudLinked(),file=location.protocol==='file:';
   let h='<div class="card"><h3 style="margin-bottom:6px">☁️ Cuenta MyFin en la nube</h3>';
   if(on){
-    h+='<div class="tiny">Conectado como <b>'+esc(m.email||'')+'</b>'+(live?'':' · sesión sin comprobar')+'<br>'+(m.lastSync?'Última sincronización: '+new Date(m.lastSync).toLocaleString('es-ES'):'Aún sin sincronizar')+(m.dirty?' · <b style="color:var(--warn)">hay cambios por subir</b>':' · ✅ al día')+'</div>'+
+    h+='<div class="tiny">Conectado como <b>'+esc(m.email||'')+'</b>'+(live?'':' · sesión sin comprobar')+'<br>'+(m.lastSync?'Última sincronización: '+new Date(m.lastSync).toLocaleString('es-ES'):'Aún sin sincronizar')+(m.dirty?' · <b style="color:var(--warnt)">hay cambios por subir</b>':' · ✅ al día')+'</div>'+
      (CL.conflict?'<div class="insight warn" style="font-size:13px;padding:8px 10px;border-radius:12px;margin:6px 0;cursor:pointer" onclick="S.modal={type:\'cloudconf\',f:{}};render()">⚠️ Hay dos versiones de tus datos. Toca para elegir.</div>':'')+
      (CL.busy?'<div class="tiny">'+esc(CL.busy)+'</div>':'')+(CL.err?'<div class="neg" style="font-size:13px">'+esc(CL.err)+'</div>':'')+
      '<button class="btn" onclick="A.cloudSync()">🔄 Sincronizar ahora</button><div class="mini" style="flex-wrap:wrap"><button class="btn sec sm" onclick="A.cloudOut()">Cerrar sesión de la nube</button><button class="btn danger sm" onclick="A.cloudWipe()">Eliminar mi cuenta</button></div>'+
@@ -2954,14 +2980,14 @@ IMP.parse=function(text){
   return IMP.parseGrid(lines.map(l=>IMP.splitLine(l,d)))
 };
 IMP.xlsxGrids=async function(buf){
-  if(!window.XLSX)await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=()=>rej(new Error('No se pudo cargar el lector de Excel (¿sin conexión?)'));document.head.appendChild(s)});
+  if(!window.XLSX)await loadLib('https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js','sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT','No se pudo cargar el lector de Excel (¿sin conexión?)');
   const wb=XLSX.read(new Uint8Array(buf),{type:'array',cellDates:true});
   const cell=x=>{if(x instanceof Date){const t=new Date(x.getTime()+12*3600e3);return pad(t.getDate())+'/'+pad(t.getMonth()+1)+'/'+t.getFullYear()}if(typeof x==='number')return String(Math.round(x*100)/100);return String(x==null?'':x)};
   return wb.SheetNames.map(n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''}).map(r=>r.map(cell)))
 };
 function impTake(r){S.imp.raw=r.rows;S.imp.info=r.info;S.imp.map=r.map||null}
 A.impFile=function(inp){
-  const f=inp.files&&inp.files[0];if(!f)return;inp.value='';const rd=new FileReader();S.imp.name=f.name;S.imp.map=null;S.imp.flip=false;
+  const f=inp.files&&inp.files[0];if(!f||pesaMucho(f))return;inp.value='';const rd=new FileReader();S.imp.name=f.name;S.imp.map=null;S.imp.flip=false;
   rd.onload=async function(){
     try{
       if(/\.pdf$/i.test(f.name)){S.imp.busy=true;S.imp.info='Leyendo PDF…';render();const r=IMP.parseLines(await IMP.pdfLines(rd.result));S.imp.busy=false;impTake(r)}
@@ -3087,10 +3113,10 @@ function bkCard(){
   const st=bkSet(),now=Date.now();
   (BK.links||[]).forEach(l=>{
     const vu=l.valid_until?new Date(l.valid_until).getTime():0,days=vu?Math.ceil((vu-now)/864e5):null,dead=vu&&vu<now;
-    h+='<div style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><div class="row"><b>🏦 '+esc((l.aspsp&&l.aspsp.name)||'Banco')+'</b><button class="btn ghost sm" onclick="A.bkRemove(\''+esc(l.session_id)+'\')">Quitar</button></div>'+
-     '<div class="tiny" style="'+(dead||(days!==null&&days<=7)?'color:var(--warn)':'')+'">'+(dead?'⚠️ El permiso ha caducado: vuelve a conectar este banco.':days!==null?'Permiso válido '+days+' días más (hasta el '+fmtD(l.valid_until.slice(0,10))+')':'')+'</div>'+
+    h+='<div style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><div class="row"><b>🏦 '+esc((l.aspsp&&l.aspsp.name)||'Banco')+'</b><button class="btn ghost sm" onclick="A.bkRemove(\''+jsq(l.session_id)+'\')">Quitar</button></div>'+
+     '<div class="tiny" style="'+(dead||(days!==null&&days<=7)?'color:var(--warnt)':'')+'">'+(dead?'⚠️ El permiso ha caducado: vuelve a conectar este banco.':days!==null?'Permiso válido '+days+' días más (hasta el '+fmtD(l.valid_until.slice(0,10))+')':'')+'</div>'+
      (l.accounts||[]).map(a=>'<div class="mv"><div style="min-width:0"><div class="a" style="font-size:14px;overflow-wrap:anywhere">'+esc(a.name||'Cuenta')+'</div><small>'+(a.iban?'···'+esc(String(a.iban).slice(-4))+' · ':'')+(st.last[a.uid]?'Última vez: '+fmtD(st.last[a.uid]):'Sin traer todavía')+'</small></div>'+
-      (dead?'':'<button class="btn sec sm" onclick="A.bkTx(\''+esc(a.uid)+'\')">Traer movimientos</button>')+'</div>').join('')+'</div>'});
+      (dead?'':'<button class="btn sec sm" onclick="A.bkTx(\''+jsq(a.uid)+'\')">Traer movimientos</button>')+'</div>').join('')+'</div>'});
   if(BK.links&&!BK.links.length&&!BK.err)h+='<p class="tiny">Todavía no has conectado ningún banco.</p>';
   if(BK.banks)h+='<label>Tu banco</label><select onchange="A.bkPick(this.value)"><option value="">Elige…</option>'+BK.banks.map(b=>'<option value="'+esc(b.name)+'"'+(BK.pick===b.name?' selected':'')+'>'+esc(b.name)+(b.beta?' (beta)':'')+'</option>').join('')+'</select><button class="btn" onclick="A.bkStart()">Conectar</button><p class="tiny">Te llevará a tu banco para que des permiso de solo lectura. MyFin nunca ve tus claves del banco y no puede hacer pagos.</p>';
   else h+='<button class="btn sec" onclick="A.bkBanks()">+ Conectar un banco</button>';
@@ -3200,9 +3226,9 @@ function impReview(){
    '<div class="sum"><div class="row"><span style="overflow-wrap:anywhere">'+esc(I.name||'Texto pegado')+'</span><b>'+vis.length+' movimientos</b></div><div class="row"><span>Gastos</span><b>'+ne+'</b></div><div class="row"><span>Ingresos</span><b>'+ni+'</b></div><div class="row"><span>Duplicados o traspasos</span><b>'+nd+'</b></div>'+(I.info?'<div class="tiny">'+esc(I.info)+'</div>':'')+
    '<button class="btn" onclick="A.impRun()" '+(sel.length?'':'disabled')+'>'+(sel.length?'Importar '+lbl:'Marca algo para importar')+'</button></div>';
   h+='<div class="card">'+(D.accounts.length?'<label>¿De qué cuenta sale el dinero?</label><select onchange="A.impAcc(this.value)"><option value="">Ninguna (solo apuntar los gastos)</option>'+accOpts(I.acc||'',false)+'</select>'+
-     (I.acc?'<label class="row" style="color:var(--tx);font-size:14px;margin:6px 0"><span>Aplicar al saldo de la cuenta</span><input type="checkbox" style="width:auto;margin:0" '+(I.hit?'checked':'')+' onchange="A.impHit(this.checked)"></label>':'<p class="tiny" style="color:var(--warn);margin:4px 0 0">Sin cuenta, los gastos cuentan en tu presupuesto pero no restan de ninguna cuenta, así que los saldos y las previsiones no cuadran.</p>'):'')+
+     (I.acc?'<label class="row" style="color:var(--tx);font-size:14px;margin:6px 0"><span>Aplicar al saldo de la cuenta</span><input type="checkbox" style="width:auto;margin:0" '+(I.hit?'checked':'')+' onchange="A.impHit(this.checked)"></label>':'<p class="tiny" style="color:var(--warnt);margin:4px 0 0">Sin cuenta, los gastos cuentan en tu presupuesto pero no restan de ninguna cuenta, así que los saldos y las previsiones no cuadran.</p>'):'')+
    '<p class="tiny" style="margin:4px 0 0">'+(ok?'Los gastos restan del saldo de esa cuenta y los ingresos suman.':'')+'</p>'+
-   (ni&&!ok?'<p class="tiny" style="color:var(--warn);margin:4px 0 0">Para importar los ingresos, elige la cuenta y marca «Aplicar al saldo de la cuenta». Las devoluciones (lo que te devuelven de un gasto) sí se pueden apuntar siempre.</p>':'')+
+   (ni&&!ok?'<p class="tiny" style="color:var(--warnt);margin:4px 0 0">Para importar los ingresos, elige la cuenta y marca «Aplicar al saldo de la cuenta». Las devoluciones (lo que te devuelven de un gasto) sí se pueden apuntar siempre.</p>':'')+
    (ni?'<p class="tiny" style="margin:4px 0 0">💡 Si un ingreso es dinero que te devuelven (p. ej. tus amigos te pagan su parte de una cena), elige en ese ingreso «Devolución de…» y el gasto. Así cuenta solo lo que pagaste tú y no se infla lo que ingresas.</p>':'')+'</div>';
   if(I.map)h+=impMapCard(I.map,false).replace('</details>','<label class="row" style="color:var(--tx);font-size:14px;margin:8px 0 0"><span>Mi banco pone los gastos en positivo</span><input type="checkbox" style="width:auto;margin:0" '+(I.flip?'checked':'')+' onchange="A.impFlip()"></label></details>');
   h+='<div class="mini" style="flex-wrap:wrap"><button class="btn sec sm" onclick="A.impAll(true)">Marcar todo</button><button class="btn sec sm" onclick="A.impAll(false)">Desmarcar todo</button><button class="btn sec sm" onclick="S.imp.rows=null;S.imp.map=null;S.imp.info=\'\';render()">Cambiar archivo</button></div>';
